@@ -86,6 +86,7 @@ class Settings:
     qmr_not_ack: int = 3                # failed attempts before the no-ACK penalty
     qmr_r_update: int = 10              # steps between neighbour-churn (discount) updates (100 ms)
     qmr_online: bool = True             # QMR keeps updating Q in its test phase (as in qmr.c)
+    qmr_velocity_filter: bool = True    # r2 fairness check: False drops the required-velocity candidate filter
     # historical tabular learner
     hist_alpha: float = 0.01
     hist_gamma: float = 0.9

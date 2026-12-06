@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+campaign/r2026.12.04-r2/analysis/out/
+campaign/r2026.12.04-r2/energy_table.csv
+__pycache__/

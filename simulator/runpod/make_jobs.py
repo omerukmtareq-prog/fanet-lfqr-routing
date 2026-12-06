@@ -203,12 +203,43 @@ def phase0(out):
     return jobs
 
 
+def r2(out, sel):
+    """Additional comparisons (release r2026.12.04). Only adds jobs;
+    every existing job line and config is unchanged.
+      - heur_plus in every sensitivity condition (same keys/replicates as `sensitivity`)
+      - heur_plus in every scaling size (same keys/replicates as `scaling`)
+      - QMR and QMR+ without the required-velocity candidate filter, final split, 10 replicates
+      - LFQR ablation without the residual-energy feature, final split, 5 replicates"""
+    S = _selected(sel)
+    jobs = []
+    for sc in REF_SCEN:
+        q = cfgfile(out, "qmr_novf", {"qmr_velocity_filter": False})
+        qp = cfgfile(out, "qmr_plus_novf", dict(OPTS["plus"], qmr_velocity_filter=False))
+        for rep in range(10):
+            jobs.append(cmd("qmr", sc, rep, 40, 5, "final", out, "qmr_novf", config=q))
+            jobs.append(cmd("qmr", sc, rep, 40, 5, "final", out, "qmr_plus_novf", config=qp))
+        ab = cfgfile(out, "abl_no_energy_feature", dict(S["lfqr"], feature_mask="no_energy"))
+        for rep in range(5):
+            jobs.append(cmd("lfa_q", sc, rep, 40, 5, "final", out, "abl_no_energy_feature", config=ab))
+    for cond, ch in SENS.items():
+        hp = cfgfile(out, f"heur_plus__{cond}", dict(S["heur_plus"], **ch))
+        for rep in range(5):
+            jobs.append(cmd("cost_heuristic", "S1_L02", rep, 0, 3, "final", out, "heur_plus", cond, config=hp))
+    for n in (100, 250, 500, 1000):
+        area = round(1500.0 * math.sqrt(n / 100.0), 1)
+        hp = cfgfile(out, f"heur_plus_N{n}", dict(S["heur_plus"], nodes=n, area=area, steps=100))
+        for rep in range(3):
+            jobs.append(cmd("cost_heuristic", "S1", rep, 0, 2, "final", out, "heur_plus", f"N{n}", config=hp))
+    jobs.sort(key=lambda c: ("--train 40" not in c, "N1000" not in c))
+    return jobs
+
+
 PHASES = {"phase0": phase0, "tune": tune, "final": final, "ablation": ablation,
-          "sensitivity": sensitivity, "scaling": scaling, "convergence": convergence}
+          "sensitivity": sensitivity, "scaling": scaling, "convergence": convergence, "r2": r2}
 
 if __name__ == "__main__":
     ph, out = sys.argv[1], sys.argv[2]
     sel = sys.argv[sys.argv.index("--selected") + 1] if "--selected" in sys.argv else None
     fn = PHASES[ph]
-    jobs = fn(out, sel) if ph in ("final", "ablation", "sensitivity", "scaling", "convergence") else fn(out)
+    jobs = fn(out, sel) if ph in ("final", "ablation", "sensitivity", "scaling", "convergence", "r2") else fn(out)
     print("\n".join(jobs))

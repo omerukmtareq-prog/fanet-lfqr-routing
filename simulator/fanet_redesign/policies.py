@@ -490,7 +490,7 @@ class QMR(Policy):
                 continue
             tq = (1.0 - dd / R) * float(feats[r_, F_LINKQ])
             sp = (dist - float(np.linalg.norm(pred - D))) / (st["delay"] * STEP_SECONDS)
-            if sp >= req:
+            if sp >= req or not c.qmr_velocity_filter:
                 v = self._q(i, packet.dst, j) * tq
                 if best_q is None or v > best_q or (v == best_q and sp > best_sp):
                     best_q, best_j, best_sp = v, j, sp

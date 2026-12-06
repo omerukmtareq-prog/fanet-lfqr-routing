@@ -1,0 +1,42 @@
+{
+ "runs": {
+  "N100|heur_plus|done=True": 3,
+  "N1000|heur_plus|done=True": 3,
+  "N250|heur_plus|done=True": 3,
+  "N500|heur_plus|done=True": 3,
+  "S1|abl_no_energy_feature|done=True": 5,
+  "S1|qmr_novf|done=True": 10,
+  "S1|qmr_plus_novf|done=True": 10,
+  "S1_L02|abl_no_energy_feature|done=True": 5,
+  "S1_L02|qmr_novf|done=True": 10,
+  "S1_L02|qmr_plus_novf|done=True": 10,
+  "S2|abl_no_energy_feature|done=True": 5,
+  "S2|qmr_novf|done=True": 10,
+  "S2|qmr_plus_novf|done=True": 10,
+  "S3|abl_no_energy_feature|done=True": 5,
+  "S3|qmr_novf|done=True": 10,
+  "S3|qmr_plus_novf|done=True": 10,
+  "area_1000|heur_plus|done=True": 5,
+  "area_2500|heur_plus|done=True": 5,
+  "area_500|heur_plus|done=True": 5,
+  "buffer_10|heur_plus|done=True": 5,
+  "buffer_100|heur_plus|done=True": 5,
+  "fail_0.1|heur_plus|done=True": 5,
+  "fail_0.2|heur_plus|done=True": 5,
+  "fail_0.4|heur_plus|done=True": 5,
+  "fail_early|heur_plus|done=True": 5,
+  "fail_late|heur_plus|done=True": 5,
+  "fail_spatial|heur_plus|done=True": 5,
+  "load_0.005|heur_plus|done=True": 5,
+  "load_0.04|heur_plus|done=True": 5,
+  "nodes_200|heur_plus|done=True": 5,
+  "nodes_50|heur_plus|done=True": 5,
+  "range_200m|heur_plus|done=True": 5,
+  "range_450m|heur_plus|done=True": 5,
+  "speed_x0.5|heur_plus|done=True": 5,
+  "speed_x2|heur_plus|done=True": 5
+ },
+ "code_sha256": {
+  "e95b9d9e6f8bd3a12f8a6a0a1379cd79eb4a64e058ed3ee6f7750de5ce6378a9": 207
+ }
+}
